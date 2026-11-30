@@ -350,6 +350,16 @@ onUnmounted(() => {
               files it into RomM.
             </p>
           </div>
+          <!-- ROMarr's interactive search can grab releases IGDB lookup hides. -->
+          <RBtn
+            variant="outlined"
+            size="small"
+            prepend-icon="mdi-open-in-new"
+            href="http://piccolo.tail493a98.ts.net:3005/#search"
+            target="_blank"
+          >
+            Search in ROMarr
+          </RBtn>
         </div>
 
         <div class="requests-search__row">
@@ -706,6 +716,10 @@ onUnmounted(() => {
 }
 
 .requests-search__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--r-space-3);
   margin-bottom: var(--r-space-3);
 }
 
@@ -824,6 +838,9 @@ onUnmounted(() => {
 }
 
 @media (max-width: 900px) {
+  .requests-search__head {
+    flex-wrap: wrap;
+  }
   .requests-search__row {
     grid-template-columns: 1fr;
   }
