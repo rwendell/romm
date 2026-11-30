@@ -529,6 +529,15 @@ const routes = [
         },
       },
       {
+        path: "requests",
+        name: ROUTES.REQUESTS,
+        meta: { title: "common.requests" },
+        components: {
+          default: () => import("@/views/Home.vue"),
+          v2: v2For(ROUTES.REQUESTS),
+        },
+      },
+      {
         path: ":pathMatch(.*)*",
         name: ROUTES.NOT_FOUND,
         components: {

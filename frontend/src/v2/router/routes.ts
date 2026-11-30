@@ -72,6 +72,7 @@ export const v2RouteComponents: Partial<Record<RouteName, V2Route>> = {
   // V2-only index pages (no v1 equivalent: the v1 UI uses its drawer)
   [ROUTES.PLATFORMS_INDEX]: () => import("@/v2/views/PlatformsIndex.vue"),
   [ROUTES.COLLECTIONS_INDEX]: () => import("@/v2/views/CollectionsIndex.vue"),
+  [ROUTES.REQUESTS]: () => import("@/v2/views/Requests.vue"),
   // V2-only dev tool: live gamepad input inspector.
   [ROUTES.CONTROLLER_DEBUG]: () => import("@/v2/views/ControllerDebug.vue"),
   // v1-only easter egg: no v2 component links here, so the URL is a dead end.

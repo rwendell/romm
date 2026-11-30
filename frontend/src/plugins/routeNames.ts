@@ -46,6 +46,7 @@ export const ROUTES = {
   CONSOLE_PLAY: "console-play",
   PLATFORMS_INDEX: "platforms-index",
   COLLECTIONS_INDEX: "collections-index",
+  REQUESTS: "requests",
   CONTROLLER_DEBUG: "controller-debug",
   NOT_FOUND: "404",
 } as const;

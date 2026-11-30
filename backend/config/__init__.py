@@ -162,6 +162,11 @@ HASHEOUS_API_URL: Final[str] = _get_env(
     "https://beta.hasheous.org/api/v1" if DEV_MODE else "https://hasheous.org/api/v1",
 ).rstrip("/")
 
+# ROMARR (external ROM request manager; optional)
+ROMARR_URL: Final[str | None] = (_get_env("ROMARR_URL") or "").rstrip("/") or None
+ROMARR_API_KEY: Final[str | None] = _get_env("ROMARR_API_KEY")
+ROMARR_ENABLED: Final[bool] = bool(ROMARR_URL and ROMARR_API_KEY)
+
 # THEGAMESDB
 TGDB_API_ENABLED: Final[bool] = safe_str_to_bool(_get_env("TGDB_API_ENABLED"))
 

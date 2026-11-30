@@ -1,5 +1,5 @@
-// useNavDestinations: single source of truth for the four primary
-// content destinations (Home / Platforms / Collections / Search) and the
+// useNavDestinations: single source of truth for the primary content
+// destinations (Home / Platforms / Collections / Search / Requests) and the
 // route-path → active-tab derivation. Shared by `AppNav` (desktop top
 // pill) and `BottomNav` (mobile bottom bar) so the two never drift in
 // labels, icons, ordering, or active-state logic.
@@ -12,7 +12,12 @@ import type { ComputedRef } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 
-export type NavDestinationId = "home" | "platforms" | "collections" | "search";
+export type NavDestinationId =
+  | "home"
+  | "platforms"
+  | "collections"
+  | "search"
+  | "requests";
 
 export interface NavDestination {
   id: NavDestinationId;
@@ -30,6 +35,7 @@ export const NAV_TARGETS: readonly { id: NavDestinationId; to: string }[] = [
   { id: "platforms", to: "/platforms" },
   { id: "collections", to: "/collections" },
   { id: "search", to: "/search" },
+  { id: "requests", to: "/requests" },
 ];
 
 const NAV_META: Record<NavDestinationId, { labelKey: string; icon: string }> = {
@@ -39,6 +45,7 @@ const NAV_META: Record<NavDestinationId, { labelKey: string; icon: string }> = {
   // keeps the icon stable across every generic "Collections" surface.
   collections: { labelKey: "common.collections", icon: "mdi-bookmark-outline" },
   search: { labelKey: "common.search", icon: "mdi-magnify" },
+  requests: { labelKey: "common.requests", icon: "mdi-tray-arrow-down" },
 };
 
 // `path` is `base` itself or a page under it, so "/platform-x" isn't.
@@ -56,6 +63,7 @@ export function navDestinationAt(path: string): NavDestinationId | null {
     return "collections";
   }
   if (isUnder(path, "/search")) return "search";
+  if (isUnder(path, "/requests")) return "requests";
   return null;
 }
 
