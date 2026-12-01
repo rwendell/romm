@@ -20,6 +20,10 @@
 
 # Overview
 
+> **rwendell homelab fork** (`homelab` branch). Adds a native Requests page backed by ROMarr, with the same
+> searchable platform picker as ROMarr, plus a Podman build fix. The deployment notes live in
+> [rwendell/homelab](https://github.com/rwendell/homelab).
+
 Scan, enrich, browse and play your ROM collection from one beautiful & free self-hosted app. Metadata from 10+ providers, save sync across your devices, and support for over 400 platforms. RomM is a must-have for anyone who plays on emulators.
 
 <p align="center">
