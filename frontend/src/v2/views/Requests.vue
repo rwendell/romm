@@ -379,6 +379,9 @@ onUnmounted(() => {
             label="Platform"
             density="comfortable"
             :loading="platformsLoading"
+            searchable
+            search-placeholder="Search platforms"
+            :item-search-terms="(item) => [item.slug]"
           />
           <div class="requests-search__actions">
             <RBtn
