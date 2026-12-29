@@ -23,21 +23,15 @@ class TestRequestsProxy:
             AsyncMock(return_value=[{"slug": "snes", "name": "Super Nintendo"}]),
         )
 
-        response = client.get(
-            "/api/requests/platforms", headers=_auth(access_token)
-        )
+        response = client.get("/api/requests/platforms", headers=_auth(access_token))
 
         assert response.status_code == status.HTTP_200_OK
         assert response.json() == [{"slug": "snes", "name": "Super Nintendo"}]
 
-    def test_reports_unconfigured_romarr(
-        self, client, access_token, mocker
-    ):
+    def test_reports_unconfigured_romarr(self, client, access_token, mocker):
         mocker.patch("adapters.services.romarr.ROMARR_ENABLED", False)
 
-        response = client.get(
-            "/api/requests/platforms", headers=_auth(access_token)
-        )
+        response = client.get("/api/requests/platforms", headers=_auth(access_token))
 
         assert response.status_code == status.HTTP_503_SERVICE_UNAVAILABLE
         assert response.json()["detail"] == "ROMarr is not configured"

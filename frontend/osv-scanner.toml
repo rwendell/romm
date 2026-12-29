@@ -4,3 +4,9 @@
 id = "GHSA-vfj7-8cjw-p6xm"
 ignoreUntil = 2027-04-05
 reason = "Dev-only lint dependency with fixed glob patterns; no fixed braces release."
+
+# Only invoked by `npm run generate` against the local backend OpenAPI schema.
+[[IgnoredVulns]]
+id = "GHSA-3pr5-x7xf-mg4g"
+ignoreUntil = 2027-04-05
+reason = "Dev-only type generator run on the trusted local OpenAPI schema; no fixed release."
