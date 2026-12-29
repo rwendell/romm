@@ -13,11 +13,7 @@ import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 
 export type NavDestinationId =
-  | "home"
-  | "platforms"
-  | "collections"
-  | "search"
-  | "requests";
+  "home" | "platforms" | "collections" | "search" | "requests";
 
 export interface NavDestination {
   id: NavDestinationId;

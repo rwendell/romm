@@ -217,12 +217,14 @@ export type { PlaySessionIngestResponse } from './models/PlaySessionIngestRespon
 export type { PlaySessionIngestResult } from './models/PlaySessionIngestResult';
 export type { PlaySessionSchema } from './models/PlaySessionSchema';
 export type { PouetCredit } from './models/PouetCredit';
+export type { QueueActionPayload } from './models/QueueActionPayload';
 export type { RAGameRomAchievement } from './models/RAGameRomAchievement';
 export type { RAProgression } from './models/RAProgression';
 export type { RAUserGameProgression } from './models/RAUserGameProgression';
 export type { RecommendedRomSchema } from './models/RecommendedRomSchema';
 export type { RegionBreakdownItem } from './models/RegionBreakdownItem';
 export type { ReleaseSessionResponse } from './models/ReleaseSessionResponse';
+export type { RequestGamePayload } from './models/RequestGamePayload';
 export type { Role } from './models/Role';
 export type { RomArchiveMember } from './models/RomArchiveMember';
 export type { RomCsdbMetadata } from './models/RomCsdbMetadata';

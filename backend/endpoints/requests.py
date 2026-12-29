@@ -36,9 +36,7 @@ async def lookup_game(
 
 
 @protected_route(router.post, "", [Scope.ME_WRITE])
-async def request_game(
-    request: Request, payload: RequestGamePayload
-) -> dict[str, Any]:
+async def request_game(request: Request, payload: RequestGamePayload) -> dict[str, Any]:
     return await romarr_service.request_game(payload.game, payload.platform)
 
 
@@ -48,9 +46,7 @@ async def get_queue(request: Request) -> dict[str, Any]:
 
 
 @protected_route(router.post, "/queue/action", [Scope.ME_WRITE])
-async def queue_action(
-    request: Request, payload: QueueActionPayload
-) -> dict[str, Any]:
+async def queue_action(request: Request, payload: QueueActionPayload) -> dict[str, Any]:
     return await romarr_service.queue_action(payload.index, payload.action)
 
 

@@ -39,11 +39,9 @@ const snackbar = useSnackbar();
 
 const { state: platforms, isLoading: platformsLoading } = useFetchState<
   RomarrPlatform[]
->(
-  () => requestsApi.getPlatforms().then(({ data }) => data),
-  [],
-  { onError: (error) => console.error(error) },
-);
+>(() => requestsApi.getPlatforms().then(({ data }) => data), [], {
+  onError: (error) => console.error(error),
+});
 
 const {
   state: queue,
@@ -182,9 +180,7 @@ function formatEta(seconds?: number | null): string {
 }
 
 function formatSpeed(bytes?: number): string {
-  return Number.isFinite(bytes)
-    ? `${(bytes! / 1048576).toFixed(1)} MB/s`
-    : "";
+  return Number.isFinite(bytes) ? `${(bytes! / 1048576).toFixed(1)} MB/s` : "";
 }
 
 function stateColor(state: string): string {
@@ -281,7 +277,9 @@ async function actQueue(index: number, action: "retry" | "remove") {
     const { data } = await requestsApi.queueAction(index, action);
     snackbar.success(
       (data as { message?: string }).message ||
-        (action === "retry" ? "Retried the request." : "Removed from the queue."),
+        (action === "retry"
+          ? "Retried the request."
+          : "Removed from the queue."),
     );
     await Promise.all([loadQueue(), loadCounts()]);
   } catch (error) {
@@ -438,9 +436,7 @@ onUnmounted(() => {
                 :key="`${item.title}-${option.slug}`"
                 size="small"
                 variant="outlined"
-                :loading="
-                  requestBusy === requestKey(item.title, option.slug)
-                "
+                :loading="requestBusy === requestKey(item.title, option.slug)"
                 :disabled="requestBusy !== null"
                 @click="requestGame(item.title, option.slug)"
               >
@@ -650,9 +646,7 @@ onUnmounted(() => {
                 variant="text"
                 color="danger"
                 :disabled="wantedBusy !== null"
-                :loading="
-                  wantedBusy === requestKey(item.game, item.platform)
-                "
+                :loading="wantedBusy === requestKey(item.game, item.platform)"
                 @click="removeWanted(item)"
               >
                 Remove
@@ -840,15 +834,15 @@ onUnmounted(() => {
   padding-top: var(--r-space-2);
 }
 
-@media (max-width: 900px) {
-  .requests-search__head {
-    flex-wrap: wrap;
-  }
-  .requests-search__row {
-    grid-template-columns: 1fr;
-  }
-  .requests-search__actions {
-    padding-bottom: 0;
-  }
+html[data-bp~="sm-and-down"] .requests-search__head {
+  flex-wrap: wrap;
+}
+
+html[data-bp~="sm-and-down"] .requests-search__row {
+  grid-template-columns: 1fr;
+}
+
+html[data-bp~="sm-and-down"] .requests-search__actions {
+  padding-bottom: 0;
 }
 </style>
