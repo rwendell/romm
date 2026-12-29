@@ -32,8 +32,9 @@ jobs:
           # PRs opened with GITHUB_TOKEN don't trigger CI. A GitHub App token here does,
           # and keeps sign-commits working.
           github-token: ${{ secrets.TRUNK_UPGRADE_TOKEN || github.token }}
-          reviewers: |
-            gantoine
+          # Reviews may only be requested from collaborators: gantoine is only
+          # one in rommapp/romm, so fall back to the fork owner elsewhere.
+          reviewers: ${{ github.repository == 'rommapp/romm' && 'gantoine' || github.repository_owner }}
 
   report-failure:
     needs: [trunk-upgrade]

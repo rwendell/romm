@@ -456,12 +456,12 @@ class PegasusExporter:
         # seconds / provider metadata on the ROM; emit them only when present
         # so a library without those providers exports exactly as before.
         hltb = rom.hltb_metadata if isinstance(rom.hltb_metadata, dict) else {}
-        for key, field in (
+        for key, source_field in (
             ("main", "main_story"),
             ("extra", "main_plus_extra"),
             ("100", "completionist"),
         ):
-            value = hltb.get(field)
+            value = hltb.get(source_field)
             if value:
                 lines.append(f"x-hltb-{key}: {int(value)}")
 

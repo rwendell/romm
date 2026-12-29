@@ -31,7 +31,7 @@ class RomarrService:
         *,
         params: dict[str, Any] | None = None,
         json: dict[str, Any] | None = None,
-        timeout: int = ROMARR_TIMEOUT_SECONDS,
+        request_timeout: int = ROMARR_TIMEOUT_SECONDS,
     ) -> Any:
         if not ROMARR_ENABLED:
             raise HTTPException(
@@ -47,7 +47,7 @@ class RomarrService:
                 params=params,
                 json=json,
                 headers={ROMARR_KEY_HEADER: ROMARR_API_KEY or ""},
-                timeout=timeout,
+                timeout=request_timeout,
             )
             response.raise_for_status()
         except httpx2.HTTPStatusError as exc:
@@ -115,7 +115,7 @@ class RomarrService:
                 "POST",
                 "/api/request",
                 json={"game": game, "platform": platform},
-                timeout=ROMARR_REQUEST_TIMEOUT_SECONDS,
+                request_timeout=ROMARR_REQUEST_TIMEOUT_SECONDS,
             ),
         )
 

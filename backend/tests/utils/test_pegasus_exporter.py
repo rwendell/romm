@@ -461,9 +461,7 @@ class TestGameEntry:
             },
         )
 
-        entry = PegasusExporter(local_export=True)._create_game_entry(
-            rom, request=None
-        )
+        entry = PegasusExporter(local_export=True)._create_game_entry(rom, request=None)
 
         assert "x-hltb-main: 3600" in entry
         assert "x-hltb-extra: 7200" in entry
