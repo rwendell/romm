@@ -10,6 +10,7 @@ describe("navDestinationAt", () => {
     ["/collections", "collections"],
     ["/collection/smart/3", "collections"],
     ["/search", "search"],
+    ["/requests", "requests"],
   ])("puts %s under %s", (path, id) => {
     expect(navDestinationAt(path)).toBe(id);
   });

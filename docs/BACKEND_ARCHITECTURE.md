@@ -378,6 +378,7 @@ backend/
    └── FastAPI lifespan
        ├── Create aiohttp.ClientSession
        ├── Create httpx2.AsyncClient
+       ├── Mount the HowLongToBeat browser-TLS transport on it
        └── Store in app.state + context vars
 ```
 

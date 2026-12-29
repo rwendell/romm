@@ -1,4 +1,4 @@
-from collections.abc import AsyncGenerator, Awaitable, Callable
+from collections.abc import AsyncGenerator, Awaitable, Callable, Mapping
 from contextlib import asynccontextmanager
 from contextvars import ContextVar, Token
 from typing import TYPE_CHECKING, TypeVar
@@ -7,6 +7,7 @@ import aiohttp
 import httpx2
 
 from config import has_proxy_env
+from utils.hltb_http import hltb_mounts
 from utils.ssrf import (
     install_async_ssrf_protection,
     install_sync_ssrf_protection,
@@ -34,9 +35,12 @@ def create_aiohttp_session() -> aiohttp.ClientSession:
     return aiohttp.ClientSession(trust_env=has_proxy_env())
 
 
-def create_httpx_async_client() -> httpx2.AsyncClient:
+def create_httpx_async_client(
+    mounts: Mapping[str, httpx2.AsyncBaseTransport] | None = None,
+) -> httpx2.AsyncClient:
     client = httpx2.AsyncClient(
         trust_env=has_proxy_env(),
+        mounts=mounts,
         event_hooks={"request": [_validate_request_url_async]},
     )
     install_async_ssrf_protection(client)
@@ -65,7 +69,7 @@ async def initialize_context() -> AsyncGenerator[None]:
     """Initialize context variables."""
     async with (
         create_aiohttp_session() as aiohttp_session,
-        create_httpx_async_client() as httpx_client,
+        create_httpx_async_client(mounts=hltb_mounts()) as httpx_client,
         set_context_var(ctx_aiohttp_session, aiohttp_session),
         set_context_var(ctx_httpx_client, httpx_client),
     ):
