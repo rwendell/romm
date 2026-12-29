@@ -25,6 +25,7 @@ dependencies = [
   "colorama ~= 0.4",
   "croniter ~= 6.2",
   "cryptography>=49,<51",
+  "curl-cffi ~= 0.17",
   "defusedxml ~= 0.7",
   "fastapi[standard-no-fastapi-cloud-cli] ~= 0.141.1",
   "gunicorn ~= 26.0",
