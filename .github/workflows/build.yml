@@ -355,7 +355,7 @@ jobs:
           subject-name: ${{ env.DIGEST_IMAGE }}
           subject-digest: ${{ env.DIGEST }}
 
-  # Records what shipped; image-scan.yml's weekly run rescans latest.
+  # Records what shipped by scanning the release images.
   scan:
     needs: merge
     permissions:

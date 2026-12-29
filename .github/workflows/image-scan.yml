@@ -14,10 +14,6 @@ on:
         description: "Image reference to scan"
         required: true
         default: ghcr.io/rommapp/romm:latest
-  schedule:
-    # Most vulnerabilities affecting a published image are disclosed after it
-    # was built, so latest is rescanned weekly, not only on release.
-    - cron: "0 7 * * 1"
 
 permissions:
   contents: read
