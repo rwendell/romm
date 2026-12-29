@@ -164,9 +164,7 @@ class RomarrService:
         )
 
     async def get_counts(self) -> dict[str, Any]:
-        return cast(
-            dict[str, Any], await self._request("GET", "/api/v1/system/counts")
-        )
+        return cast(dict[str, Any], await self._request("GET", "/api/v1/system/counts"))
 
 
 romarr_service = RomarrService()
